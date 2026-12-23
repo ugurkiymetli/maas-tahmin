@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>2027 Hane Zam Hesaplayıcı</title>
+<meta name="claude:search" content="2027 maaş zammı hesaplayıcı. Brüt maaşlı ve net maaşlı iki kişi için kötü, normal, iyi zam oranları girilir; aylık net hane geliri tablolarla gösterilir. Brütten nete maaş hesaplama.">
+<style>
+:root{--bg:#f7f6f2;--card:#fff;--tx:#1d2320;--mut:#667069;--line:#e2e0d8;--acc:#1f6f54;--bad:#b0452f;--sel:#e6f1ec}
+@media(prefers-color-scheme:dark){:root{--bg:#141716;--card:#1d2220;--tx:#e8ece9;--mut:#9aa59e;--line:#323936;--acc:#6cc7a4;--bad:#e58a74;--sel:#22362e}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.5 system-ui,sans-serif}
+main{max-width:860px;margin:auto;padding:20px 14px 48px}h1{font-size:22px;margin:0 0 4px}h2{font-size:16px;margin:0 0 10px}p{margin:4px 0}.m{color:var(--mut);font-size:13px}
+section{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin-top:14px}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}.two section{margin-top:14px}
+label{display:block;font-size:13px;color:var(--mut)}input{width:100%;font:inherit;color:var(--tx);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:8px;margin-top:3px}
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
+.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;font-size:14px}
+th,td{padding:7px 8px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}th:first-child,td:first-child{text-align:left}th{color:var(--mut);font-weight:600;font-size:13px}
+td button{all:unset;cursor:pointer;display:block;width:100%;text-align:right}td button:focus-visible{outline:2px solid var(--acc)}td.on{background:var(--sel);font-weight:700}
+.big{font-size:28px;font-weight:700;color:var(--acc);font-variant-numeric:tabular-nums}.warn{color:var(--bad);font-size:13px}
+summary{cursor:pointer;font-weight:600}
+select{width:100%;font:inherit;color:var(--tx);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:8px;margin-top:3px}
+h3{font-size:14px;margin:14px 0 4px;border-top:1px solid var(--line);padding-top:12px}
+.ay{display:grid;grid-template-columns:repeat(auto-fill,minmax(62px,1fr));gap:4px;margin-top:4px}.ay label{color:var(--tx)}.ay input{width:auto;margin:0 4px 0 0}
+</style>
+</head>
+<body>
+<main>
+<h1>2027 Hane Zam Hesaplayıcı</h1>
+<p class="m">Her maaş için brüt veya net seçin, maaşları ve tahmini zam oranlarını girin; sonuçlar anında güncellenir. Kutulardaki rakamlar <b>örnektir</b>, kendinizinkilerle değiştirin. Girdikleriniz yalnızca kendi tarayıcınızda saklanır. Tek maaş için eşin maaşını ve primini 0 yapın. Sonuçlar tahminidir. 2027 asgari ücret zammı yaklaşık %30.</p>
+
+<div class="two">
+<section><h2>Ben</h2>
+<label style="margin-bottom:8px">Maaş ve primim nasıl ödeniyor?<select id="gt"><option value="brut" selected>Brüt</option><option value="net">Net</option></select></label>
+<label>Şu anki aylık maaş (TL)<input id="g" type="text" inputmode="decimal" autocomplete="off" value="100000"></label>
+<div class="three">
+<label>Kötü %<input id="g0" type="number" step="0.5" value="20"></label>
+<label>Normal %<input id="g1" type="number" step="0.5" value="27"></label>
+<label>İyi %<input id="g2" type="number" step="0.5" value="33"></label>
+</div><p id="gw" class="warn"></p><h3>Primim</h3>
+<label>Tutar birimi<select id="pu"><option value="tl">TL (her ödeme için)</option><option value="kat">Maaş katı (örn. 1,5 maaş)</option></select></label>
+<div class="three"><label>Kötü<input id="p0" type="text" inputmode="decimal" autocomplete="off" value="50000"></label><label>Normal<input id="p1" type="text" inputmode="decimal" autocomplete="off" value="100000"></label><label>İyi<input id="p2" type="text" inputmode="decimal" autocomplete="off" value="150000"></label></div>
+<p class="m">Prim ödenen aylar (birden fazla seçilebilir)</p><div class="ay" id="pm"></div></section>
+<section><h2>Eşim</h2>
+<label style="margin-bottom:8px">Maaş ve primi nasıl ödeniyor?<select id="nt"><option value="brut">Brüt</option><option value="net" selected>Net</option></select></label>
+<label>Şu anki aylık maaş (TL)<input id="n" type="text" inputmode="decimal" autocomplete="off" value="60000"></label>
+<div class="three">
+<label>Kötü %<input id="n0" type="number" step="0.5" value="20"></label>
+<label>Normal %<input id="n1" type="number" step="0.5" value="27"></label>
+<label>İyi %<input id="n2" type="number" step="0.5" value="33"></label>
+</div><p id="nw" class="warn"></p><h3>Eşimin primi</h3>
+<label>Tutar birimi<select id="su"><option value="tl">TL (her ödeme için)</option><option value="kat">Maaş katı (örn. 1,5 maaş)</option></select></label>
+<div class="three"><label>Kötü<input id="s0" type="text" inputmode="decimal" autocomplete="off" value="0"></label><label>Normal<input id="s1" type="text" inputmode="decimal" autocomplete="off" value="30000"></label><label>İyi<input id="s2" type="text" inputmode="decimal" autocomplete="off" value="60000"></label></div>
+<p class="m">Prim ödenen aylar (birden fazla seçilebilir)</p><div class="ay" id="sm"></div></section>
+</div>
+
+<section><h2>Aylık ortalama net hane geliri (2027)</h2>
+<div class="two" style="margin-bottom:10px">
+<label>Benim prim senaryom<select id="ps"><option value="-1">Primsiz</option><option value="0">Kötü</option><option value="1" selected>Normal</option><option value="2">İyi</option></select></label>
+<label>Eşimin prim senaryosu<select id="ss"><option value="-1">Primsiz</option><option value="0">Kötü</option><option value="1" selected>Normal</option><option value="2">İyi</option></select></label></div>
+<p class="m">Primler dahil, yıllık toplamın 12'ye bölümü. Satır benim zammım, sütun eşimin zammı. Ayrıntı için bir hücreye dokunun.</p>
+<div class="scroll"><table id="mx"></table></div></section>
+
+<section><h2 id="st"></h2>
+<div class="big" id="avg"></div>
+<p id="cmp"></p>
+<div class="scroll"><table id="mt"></table></div><p class="m" id="fn"></p></section>
+
+<section><details><summary>Vergi ayarları ve varsayımlar</summary>
+<p class="m">2027 gelir vergisi dilimleri bu sayfa hazırlanırken (22 Aralık 2026) resmen yayımlanmamıştı; aşağıdakiler yeniden değerleme oranına (%27,83) göre tahmindir. Açıklanınca buradan düzeltebilirsiniz. Oranlar: %15, %20, %27, %35, %40.</p>
+<div class="two">
+<label>1. dilim sınırı<input id="b1" type="text" inputmode="decimal" autocomplete="off" value="240000"></label>
+<label>2. dilim sınırı<input id="b2" type="text" inputmode="decimal" autocomplete="off" value="500000"></label>
+<label>3. dilim sınırı<input id="b3" type="text" inputmode="decimal" autocomplete="off" value="1900000"></label>
+<label>4. dilim sınırı<input id="b4" type="text" inputmode="decimal" autocomplete="off" value="6700000"></label>
+<label>2027 brüt asgari ücret<input id="min" type="text" inputmode="decimal" autocomplete="off" value="42966"></label>
+</div>
+<p class="m">Hesaba katılanlar: SGK %14, işsizlik %1, SGK tavanı asgari ücretin 9 katı (primin tavanı aşan kısmı sonraki en fazla 2 ayda, yer varsa, kesintiye girer), damga vergisi binde 7,59, asgari ücrete denk gelen gelir ve damga vergisi istisnası. Katılmayanlar: 2026'dan devreden matrah, BES, engellilik indirimi, yan haklar, yıl içi ikinci zam, teşvikler.</p>
+<p class="m">Net seçilen maaş ve prim, yazıldığı gibi ele geçer (işveren vergiyi üstlenir). Brüt anlaşıp yalnızca Ocak netini biliyorsanız brüt seçip brüt tutarı girin, yoksa yıl sonuna doğru sonuç yüksek çıkar.</p>
+<p class="m">Brüt prim, ödendiği ayın bordrosuna eklenir ve vergi matrahını yükselttiği için sonraki ayların netini de etkileyebilir.</p>
+<p class="m">2026 karşılaştırması, şu anki maaşların 2026'nın 12 ayında da aynı olduğunu varsayar.</p>
+</details></section>
+</main>
+<script>
+const $=i=>document.getElementById(i),ids=['g','g0','g1','g2','n','n0','n1','n2','b1','b2','b3','b4','min','gt','nt','p0','p1','p2','s0','s1','s2','pu','su','ps','ss'];
+const AD=['Kötü','Normal','İyi'],AY=['Ocak','Şubat','Mart','Nisan','Mayıs','Haziran','Temmuz','Ağustos','Eylül','Ekim','Kasım','Aralık'];
+let sel=[1,1];
+const PARA=['g','n','p0','p1','p2','s0','s1','s2','b1','b2','b3','b4','min'];
+const katMi=i=>/^[ps][0-2]$/.test(i)&&$(i[0]+'u').value=='kat';
+const num=i=>{const t=String($(i).value);return parseFloat(!PARA.includes(i)?t:katMi(i)?t.replace(',','.'):t.replace(/\./g,'').replace(',','.'))||0};
+const grup=t=>{const [a,...d]=t.replace(/[^\d,]/g,'').split(',');return a.replace(/\B(?=(\d{3})+$)/g,'.')+(d.length?','+d.join(''):'')};
+function bicimle(e){if(katMi(e.id))return;const c=e.selectionStart,say=c==null?null:e.value.slice(0,c).replace(/[^\d,]/g,'').length;
+ e.value=grup(e.value);if(say!=null&&document.activeElement===e){let p=0,k=0;while(p<e.value.length&&k<say){if(e.value[p]!='.')k++;p++}e.setSelectionRange(p,p)}}
+PARA.forEach(i=>$(i).addEventListener('input',()=>bicimle($(i))));
+const tl=x=>Math.round(x).toLocaleString('tr-TR')+' TL';
+function tax(m,b){const r=[.15,.2,.27,.35,.4];let t=0,p=0;for(let i=0;i<5;i++){const u=i<4?b[i]:Infinity;if(m>p)t+=(Math.min(m,u)-p)*r[i];p=u}return t}
+function year(gross,min,b,prim){const out=[],C=min*9;let cum=0,cm=0,q=[];for(let i=0;i<12;i++){
+ const pr=prim?prim[i]:0;let pek=Math.min(gross,C),room=C-pek;
+ const own=Math.min(pr,room);pek+=own;room-=own;let carried=0;
+ for(const d of q){const x=Math.min(d.a,room);d.a-=x;room-=x;carried+=x;d.left--}
+ pek+=carried;q=q.filter(d=>d.left>0&&d.a>0.005);if(pr-own>0)q.push({a:pr-own,left:2});
+ const tot=gross+pr,sgk=pek*.15,base=tot-sgk,mb=min*.85;
+ const gv=tax(cum+base,b)-tax(cum,b),ex=tax(cm+mb,b)-tax(cm,b);cum+=base;cm+=mb;
+ const inc=Math.max(0,gv-ex),stamp=Math.max(0,tot-min)*.00759;
+ out.push({net:tot-sgk-inc-stamp,pr,sgk,inc,carried})}
+ out.next=q.reduce((t,d)=>t+d.a,0);return out}
+const sum=a=>a.reduce((s,x)=>s+x,0);
+function draw(){
+ const v={};ids.forEach(i=>v[i]=Math.max(/^[gn][0-2]$/.test(i)?-100:0,num(i)));
+ const b=[v.b1,v.b2,v.b3,v.b4],min=v.min,ps=+$('ps').value,ss=+$('ss').value;
+ // s: maaş alanı (g/n), p: prim alanı (p/s), k: zam senaryosu, ks: prim senaryosu
+ const kisi=(s,p,ks)=>[0,1,2].map(k=>{const sal=v[s]*(1+v[s+k]/100),brut=$(s+'t').value=='brut';
+  const pr=AY.map((_,m)=>ks>=0&&$(p+'m'+m).checked?v[p+ks]*($(p+'u').value=='kat'?sal:1):0);
+  const calc=x=>brut?year(sal,min,b,x):AY.map((_,m)=>({net:sal+(x?x[m]:0),pr:x?x[m]:0,sgk:0,inc:0,carried:0}));
+  const ay=calc(pr),base=calc(),top=sum(ay.map(x=>x.net)),yalin=sum(base.map(x=>x.net));
+  return{sal,brut,ay,top,yalin,prim:sum(pr),kazanc:top-yalin,devir:ay.next||0,dusuk:sal<(brut?min:min*.85)}});
+ const me=kisi('g','p',ps),sp=kisi('n','s',ss);
+ const once=s=>$(s+'t').value=='brut'?sum(year(v[s],33030,[190000,400000,1500000,5300000]).map(x=>x.net))/12:v[s];
+ const now=once('g')+once('n');
+ const avg=(i,j)=>(me[i].top+sp[j].top)/12;
+ [['gw',me],['nw',sp]].forEach(([id,a])=>$(id).textContent=a.some(x=>x.dusuk&&x.sal>0)?'Bazı senaryolarda yeni maaş asgari ücretin altında kalıyor.':'');
+ $('mx').innerHTML='<tr><th>Ben \\ Eşim</th>'+AD.map((a,j)=>`<th>${a} (%${v['n'+j]})</th>`).join('')+'</tr>'+AD.map((a,i)=>`<tr><th>${a} (%${v['g'+i]})</th>`+AD.map((_,j)=>`<td class="${sel[0]==i&&sel[1]==j?'on':''}"><button data-i="${i}" data-j="${j}">${tl(avg(i,j))}</button></td>`).join('')+'</tr>').join('');
+ const [i,j]=sel,A=avg(i,j),M=me[i],S=sp[j];
+ $('st').textContent=`Seçili: ben ${AD[i].toLocaleLowerCase('tr')}, eşim ${AD[j].toLocaleLowerCase('tr')}`;
+ $('avg').textContent=tl(A)+' / ay ortalama';
+ const zd=(M.yalin+S.yalin)/12-now;
+ const primTxt=(ad,x)=>x.brut?`${ad}: yıllık ${tl(x.prim)} brüt → ele geçen <b>${tl(x.kazanc)} net</b>${x.prim>0?` (%${Math.round(x.kazanc/x.prim*100)})`:''}.`:`${ad}: <b>${tl(x.kazanc)} net</b>.`;
+ const devir=[M,S].reduce((t,x)=>t+x.devir,0);
+ $('cmp').innerHTML=`Yıllık toplam <b>${tl(A*12)}</b>.<br>Sadece zamdan gelen fark (primsiz, 2026 ortalaması ${tl(now)}): ayda <b>${zd>=0?'+':''}${tl(zd)}</b>.<br>${primTxt('Benim primim',M)}<br>${primTxt('Eşimin primi',S)}`+(devir>0.5?`<br><span class="warn">${tl(devir)} prim matrahı 2028'in ilk aylarına devrediyor; SGK kesintisi orada çıkabilir ve yukarıdaki net prime dahil değil.</span>`:'')+`<br><span class="m">Yeni maaşım: ${tl(M.sal)} ${M.brut?'brüt':'net'} · Eşimin yeni maaşı: ${tl(S.sal)} ${S.brut?'brüt':'net'}</span>`;
+ const kol=(ad,x)=>x.brut?[[ad+' brüt prim',m=>x.ay[m].pr],[ad+' SGK+işsizlik',m=>x.ay[m].sgk],[ad+' gelir vergisi',m=>x.ay[m].inc],[ad+' net (maaş+prim)',m=>x.ay[m].net,x]]:[[ad+' net prim',m=>x.ay[m].pr],[ad+' net (maaş+prim)',m=>x.ay[m].net,x]];
+ const cols=[...kol('Ben:',M),...kol('Eşim:',S)],toplam=m=>M.ay[m].net+S.ay[m].net;
+ $('mt').innerHTML='<tr><th>Ay</th>'+cols.map(c=>`<th>${c[0]}</th>`).join('')+'<th>Toplam</th></tr>'+AY.map((a,m)=>`<tr><td>${a}</td>`+cols.map(([,f,x])=>`<td>${tl(f(m))}${x&&x.ay[m].carried>0.5?' *':''}</td>`).join('')+`<td><b>${tl(toplam(m))}</b></td></tr>`).join('')+'<tr><th>Yıl toplamı</th>'+[...cols.map(c=>c[1]),toplam].map(f=>`<td><b>${tl(sum(AY.map((_,m)=>f(m))))}</b></td>`).join('')+'</tr>';
+ $('fn').textContent=[M,S].some(x=>x.ay.some(y=>y.carried>0.5))?'* Bu ayda önceki primden devreden tavan matrahı için SGK kesildi.':'';
+}
+['p','s'].forEach(p=>{$(p+'m').innerHTML=AY.map((a,m)=>`<label><input type="checkbox" id="${p}m${m}"${m==2?' checked':''}>${a.slice(0,3)}</label>`).join('')});
+const boxes=[...document.querySelectorAll('.ay input')].map(e=>e.id);
+const state=()=>({f:1,v:Object.fromEntries(ids.map(i=>[i,$(i).value])),c:Object.fromEntries(boxes.map(i=>[i,$(i).checked])),sel});
+function save(){try{localStorage.setItem('zam27',JSON.stringify(state()))}catch(e){}}
+function start(d){if(!d||!d.v){try{d=JSON.parse(localStorage.getItem('zam27'))}catch(e){}}
+ if(d&&d.v){ids.forEach(i=>{if(i in d.v)$(i).value=d.v[i]});boxes.forEach(i=>{if(d.c&&i in d.c)$(i).checked=d.c[i]});sel=d.sel||sel;if(!d.f)PARA.forEach(i=>$(i).value=String($(i).value).replace('.',','))}PARA.forEach(i=>bicimle($(i)));draw()}
+addEventListener('input',()=>{draw();save()});
+$('mx').addEventListener('click',e=>{const t=e.target.closest('button');if(t){sel=[+t.dataset.i,+t.dataset.j];draw();save()}});
+window.claude?.hot?.snapshot?.(state);
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data);
+</script>
+</body>
+</html>
